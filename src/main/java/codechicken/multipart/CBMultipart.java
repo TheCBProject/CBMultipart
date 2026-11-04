@@ -35,9 +35,6 @@ public class CBMultipart {
         MultiPartRegistries.init(modBus);
         DataGenerators.init(modBus);
 
-        if (FMLEnvironment.getDist().isClient()) {
-            ClientInit.init(modBus);
-        }
 
         MultipartGenerator.INSTANCE.load(modBus);
         MultipartLoadHandler.init();
@@ -45,6 +42,9 @@ public class CBMultipart {
         PlacementConversionHandler.init();
         TickScheduler.init();
 
+        if (FMLEnvironment.getDist().isClient()) {
+            ClientInit.init(modBus);
+        }
         modBus.addListener(this::onRegisterMultipartTraits);
     }
 

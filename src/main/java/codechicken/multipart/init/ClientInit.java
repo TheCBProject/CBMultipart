@@ -8,6 +8,7 @@ import codechicken.multipart.client.MultipartTileBakedModel;
 import codechicken.multipart.client.MultipartTileRenderer;
 import codechicken.multipart.client.MultipartTintRegistry;
 import codechicken.multipart.handler.ControlKeyHandler;
+import codechicken.multipart.network.MultiPartNetworkClient;
 import net.covers1624.quack.util.CrashLock;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.neoforged.bus.api.EventPriority;
@@ -27,6 +28,8 @@ public class ClientInit {
 
     public static void init(IEventBus modBus) {
         LOCK.lock();
+
+        MultiPartNetworkClient.initClient();
 
         ControlKeyHandler.init(modBus);
         ClientEventHandler.init();
