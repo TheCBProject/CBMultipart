@@ -2,24 +2,21 @@ package codechicken.multipart.client;
 
 import codechicken.multipart.init.CBMultipartModContent;
 import codechicken.multipart.util.ProxyBlockAndTintGetter;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.covers1624.quack.util.CrashLock;
-import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.model.data.ModelData;
-import org.jspecify.annotations.Nullable;
 
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.locks.ReadWriteLock;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Registry for exposing tint indicies from a multipart block.
@@ -30,11 +27,8 @@ public class MultipartTintRegistry {
 
     private static final CrashLock LOCK = new CrashLock("Already initialized.");
 
-    private static final AtomicInteger next = new AtomicInteger();
-
-    private static final ReadWriteLock passthroughRwLock = new ReentrantReadWriteLock();
-    private static final Int2ObjectMap<ProxyTint> passthroughTint = new Int2ObjectOpenHashMap<>();
-    private static final Object2IntMap<ProxyTint> passthroughTintInverse = new Object2IntOpenHashMap<>();
+    private static final Object2IntMap<ProxyTint> tintProxyIndexes = new Object2IntOpenHashMap<>();
+    private static final List<BlockTintSource> sources = new CopyOnWriteArrayList<>();
 
     public static void init(IEventBus modBus) {
         LOCK.lock();
@@ -49,56 +43,60 @@ public class MultipartTintRegistry {
      * @param tintIndex The tint index.
      * @return The tint index to expose via your static renderer.
      */
-    public static int getOrRegisterPassthroughTint(BlockState state, int tintIndex) {
+    public static synchronized int getOrRegisterPassthroughTint(BlockState state, int tintIndex) {
         var key = new ProxyTint(state, tintIndex);
-        passthroughRwLock.readLock().lock();
-        try {
-            var ourTintIndex = passthroughTintInverse.getOrDefault(key, -1);
-            if (ourTintIndex != -1) return ourTintIndex;
-        } finally {
-            passthroughRwLock.readLock().unlock();
-        }
+        int ourTintIndex = tintProxyIndexes.getOrDefault(key, -1);
+        if (ourTintIndex != -1) return ourTintIndex;
 
-        passthroughRwLock.writeLock().lock();
-        try {
-            int ourTintIndex = next.getAndIncrement();
-            passthroughTintInverse.put(key, ourTintIndex);
-            passthroughTint.put(ourTintIndex, key);
-            return ourTintIndex;
-        } finally {
-            passthroughRwLock.writeLock().unlock();
-        }
+        ourTintIndex = sources.size();
+        tintProxyIndexes.put(key, ourTintIndex);
+        sources.add(new PassthroughTintSource(ourTintIndex, key));
+        return ourTintIndex;
     }
 
-    private static void onRegisterBlockColorHandlers(RegisterColorHandlersEvent.Block event) {
-        event.register(new MultipartBlockColor(event.getBlockColors()), CBMultipartModContent.MULTIPART_BLOCK.get());
-    }
-
-    private static @Nullable ProxyTint getProxyTint(int tintIndex) {
-        passthroughRwLock.readLock().lock();
-        try {
-            return passthroughTint.get(tintIndex);
-        } finally {
-            passthroughRwLock.readLock().unlock();
-        }
+    private static void onRegisterBlockColorHandlers(RegisterColorHandlersEvent.BlockTintSources event) {
+        // We register a mutable list here, relying on the fact that vanilla never copies it.
+        event.register(sources, CBMultipartModContent.MULTIPART_BLOCK.get());
     }
 
     private record ProxyTint(BlockState state, int tintIndex) { }
 
-    private record MultipartBlockColor(BlockColors blockColors) implements BlockColor {
+    private record PassthroughTintSource(int tintIndex, ProxyTint proxy) implements BlockTintSource {
+
+        private static BlockColors blockColors() {
+            return Minecraft.getInstance().getBlockColors();
+        }
 
         @Override
-        public int getColor(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int tintIndex) {
-            var proxyTint = getProxyTint(tintIndex);
-            if (proxyTint != null) {
-                return blockColors.getColor(
-                        proxyTint.state,
-                        level != null && pos != null ? new ProxyBlockAndTintGetter(level, pos, proxyTint.state, ModelData.EMPTY) : null,
-                        pos,
-                        proxyTint.tintIndex
-                );
-            }
-            return -1;
+        public int color(BlockState state) {
+            var source = blockColors().getTintSource(proxy.state, proxy.tintIndex);
+            if (source == null) return -1;
+
+            return source.color(state);
+        }
+
+        @Override
+        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+            var source = blockColors().getTintSource(proxy.state, proxy.tintIndex);
+            if (source == null) return -1;
+
+            return source.colorInWorld(
+                    proxy.state,
+                    new ProxyBlockAndTintGetter(level, pos, proxy.state, ModelData.EMPTY),
+                    pos
+            );
+        }
+
+        @Override
+        public int colorAsTerrainParticle(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+            var source = blockColors().getTintSource(proxy.state, proxy.tintIndex);
+            if (source == null) return -1;
+
+            return source.colorAsTerrainParticle(
+                    proxy.state,
+                    new ProxyBlockAndTintGetter(level, pos, proxy.state, ModelData.EMPTY),
+                    pos
+            );
         }
     }
 }

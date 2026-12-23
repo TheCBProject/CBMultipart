@@ -10,7 +10,7 @@ import net.neoforged.neoforge.model.data.ModelProperty;
  *
  * @see BlockStatePartBakedModelRenderer
  */
-public interface BlockStateModelPart extends MultiPart {
+public interface BlockStateModelMultipart extends MultiPart {
 
     BlockState getCurrentState();
 

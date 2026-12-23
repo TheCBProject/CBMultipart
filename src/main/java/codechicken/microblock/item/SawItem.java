@@ -1,11 +1,9 @@
 package codechicken.microblock.item;
 
 import codechicken.microblock.init.CBMicroblockModContent;
-import codechicken.microblock.init.CBMicroblockTags;
 import codechicken.microblock.recipe.MicroRecipe;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.*;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Item used by {@link MicroRecipe} to cut blocks into microblocks. You can add a custom saw by either:
@@ -25,15 +23,21 @@ public class SawItem extends Item {
     }
 
     @Override
-    public ItemStack getCraftingRemainder(ItemStack stack) {
+    public @Nullable ItemStackTemplate getCraftingRemainder(ItemInstance instance) {
+        var stack = switch (instance) {
+            case ItemStack s -> s;
+            case ItemStackTemplate t -> t.create();
+            default -> ItemStack.EMPTY;
+        };
+
         if (stack.isDamageableItem()) {
             if (stack.getDamageValue() + 1 >= stack.getMaxDamage()) {
-                return ItemStack.EMPTY;
+                return null;
             }
             ItemStack newStack = stack.copy();
             newStack.setDamageValue(stack.getDamageValue() + 1);
-            return newStack;
+            stack = newStack;
         }
-        return stack;
+        return new ItemStackTemplate(stack.getItem(), stack.getCount(), stack.getComponentsPatch());
     }
 }

@@ -11,8 +11,10 @@ import codechicken.multipart.util.PartRayTraceResult;
 import com.google.common.collect.ImmutableSet;
 import net.covers1624.quack.collection.FastStream;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleEngine;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,13 +23,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
@@ -107,8 +108,13 @@ public class BlockMicroMaterial extends MicroMaterial {
         cons.accept(new MicroMaterialClient() {
 
             @Override
-            public void collectParts(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos, ImmutableSet<MaskedCuboid> renderCuboids, List<BlockModelPart> parts) {
+            public void collectParts(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos, ImmutableSet<MaskedCuboid> renderCuboids, List<BlockStateModelPart> parts) {
                 MicroblockRender.collectParts(level, pos, state, renderCuboids, parts);
+            }
+
+            @Override
+            public int materialFlags(BlockAndTintGetter level, BlockPos pos) {
+                return MicroblockRender.materialFlags(level, pos, state);
             }
 
             @Override
@@ -117,7 +123,7 @@ public class BlockMicroMaterial extends MicroMaterial {
                         part.level(),
                         part.getBounds().copy().add(part.pos()),
                         hit.getDirection(),
-                        getSprite(part.level(), part.pos()),
+                        getSprite((ClientLevel) part.level(), part.pos()),
                         engine
                 );
             }
@@ -127,7 +133,7 @@ public class BlockMicroMaterial extends MicroMaterial {
                 CustomParticleHandler.addBlockDestroyEffects(
                         part.level(),
                         part.getBounds().copy().add(part.pos()),
-                        List.of(getSprite(part.level(), part.pos())),
+                        List.of(getSprite((ClientLevel) part.level(), part.pos())),
                         engine
                 );
             }
@@ -137,7 +143,7 @@ public class BlockMicroMaterial extends MicroMaterial {
                 CustomParticleHandler.addLandingEffects(
                         part.level(),
                         entity,
-                        getSprite(part.level(), part.pos()),
+                        getSprite((ClientLevel) part.level(), part.pos()),
                         numberOfParticles
                 );
             }
@@ -147,12 +153,15 @@ public class BlockMicroMaterial extends MicroMaterial {
                 CustomParticleHandler.addRunningEffects(
                         part.level(),
                         entity,
-                        getSprite(part.level(), part.pos())
+                        getSprite((ClientLevel) part.level(), part.pos())
                 );
             }
 
-            private TextureAtlasSprite getSprite(Level level, BlockPos pos) {
-                return Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getParticleIcon(state, level, pos);
+            private TextureAtlasSprite getSprite(ClientLevel level, BlockPos pos) {
+                return Minecraft.getInstance().getModelManager()
+                        .getBlockStateModelSet()
+                        .getParticleMaterial(state, level, pos)
+                        .sprite();
             }
         });
     }
@@ -172,9 +181,9 @@ public class BlockMicroMaterial extends MicroMaterial {
         String path = blockKey.getPath();
         if (!state.getProperties().isEmpty()) {
             // Stable sort all keys based off their name, otherwise they may differ on the server/client.
-            path += "//" + FastStream.of(state.getValues().entrySet())
-                    .sorted(Comparator.comparing(e -> e.getKey().getName()))
-                    .map(e -> e.getKey().getName() + "." + e.getKey().getName(unsafeCast(e.getValue())))
+            path += "//" + FastStream.of(state.getProperties())
+                    .sorted(Comparator.comparing(Property::getName))
+                    .map(e -> e.getName() + "." + e.getName(unsafeCast(state.getValue(e))))
                     .join("/");
         }
         return Identifier.fromNamespaceAndPath(blockKey.getNamespace(), path);

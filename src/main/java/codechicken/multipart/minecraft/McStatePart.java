@@ -1,12 +1,9 @@
 package codechicken.multipart.minecraft;
 
 import codechicken.lib.packet.CCStreamCodecs;
-import codechicken.lib.vec.Cuboid6;
 import codechicken.multipart.api.NormalOcclusionTest;
 import codechicken.multipart.api.part.*;
 import codechicken.multipart.util.PartRayTraceResult;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
@@ -20,13 +17,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
 
-public abstract class McStatePart extends BaseMultipart implements NormalOcclusionPart, BlockStateModelPart {
+public abstract class McStatePart extends BaseMultipart implements NormalOcclusionPart, BlockStateModelMultipart {
 
     public BlockState state;
 

@@ -16,7 +16,6 @@ import codechicken.microblock.part.edge.PostMicroblockFactory;
 import codechicken.microblock.part.face.FaceMicroFactory;
 import codechicken.microblock.part.hollow.HollowMicroFactory;
 import codechicken.microblock.recipe.MicroRecipe;
-import codechicken.microblock.util.MicroMaterialRegistry;
 import codechicken.multipart.api.MultipartType;
 import net.covers1624.quack.util.CrashLock;
 import net.minecraft.core.MappedRegistry;
@@ -29,7 +28,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -109,7 +107,11 @@ public class CBMicroblockModContent {
     public static final DeferredHolder<MultipartType<?>, EdgeMicroFactory> EDGE_MICROBLOCK_PART = MULTIPART_TYPES.register("edge", EdgeMicroFactory::new);
     public static final DeferredHolder<MultipartType<?>, PostMicroblockFactory> POST_MICROBLOCK_PART = MULTIPART_TYPES.register("post", PostMicroblockFactory::new);
 
-    public static final DeferredHolder<RecipeSerializer<?>, CustomRecipe.Serializer<? extends CustomRecipe>> MICRO_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register("microblock", () -> new CustomRecipe.Serializer<>(e -> new MicroRecipe()));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MicroRecipe>> MICRO_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register("microblock", () ->
+            new RecipeSerializer<>(
+                    MicroRecipe.CODEC,
+                    MicroRecipe.STREAM_CODEC
+            ));
 
     public static boolean netheriteSawCutsEverything;
 

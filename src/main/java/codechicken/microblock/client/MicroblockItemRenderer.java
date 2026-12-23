@@ -7,23 +7,26 @@ import codechicken.microblock.item.MicroMaterialComponent;
 import codechicken.multipart.init.CBMultipartModContent;
 import codechicken.multipart.util.Sides;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.RenderTypeHelper;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import static codechicken.microblock.CBMicroblock.MOD_ID;
@@ -32,6 +35,8 @@ import static codechicken.microblock.CBMicroblock.MOD_ID;
  * Created by covers1624 on 20/10/22.
  */
 public class MicroblockItemRenderer implements SpecialModelRenderer<MicroMaterialComponent> {
+
+    private final Map<RenderType, List<BakedQuad>> QUADS_BY_TYPE = new HashMap<>();
 
     @Override
     @Nullable
@@ -48,7 +53,7 @@ public class MicroblockItemRenderer implements SpecialModelRenderer<MicroMateria
     }
 
     @Override
-    public void submit(@Nullable MicroMaterialComponent component, ItemDisplayContext displayContext, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
+    public void submit(@Nullable MicroMaterialComponent component, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
         if (component == null || component.factory() == null) return;
 
         var clientMaterial = MicroMaterialClient.get(component.material());
@@ -65,53 +70,64 @@ public class MicroblockItemRenderer implements SpecialModelRenderer<MicroMateria
         BlockColors blockColors = Minecraft.getInstance().getBlockColors();
 
         var cuboids = part.getRenderCuboids(true);
-        List<BlockModelPart> list = new ArrayList<>();
+        List<BlockStateModelPart> list = new ArrayList<>();
         clientMaterial.collectParts(null, null, cuboids, list);
+
+        // First collect and sort all quads into their respective render types
+        // to avoid having to do a submit per quad.
+        QUADS_BY_TYPE.values().forEach(List::clear);
         for (var modelPart : list) {
-            // The state used for getRenderType here is not important, all MicroMaterial instances should
-            // wrap BlockModelPart capturing the real block state.
-            // In-world rendering would pass in our own BlockMultipart state anyway.
-            var renderType = modelPart.getRenderType(ourState);
-            collector.submitCustomGeometry(poseStack, RenderTypeHelper.getEntityRenderType(renderType), (pose, consumer) -> {
+            for (var side : Sides.SIDES_AND_NULL) {
+                for (var quad : modelPart.getQuads(side)) {
+                    var type = quad.materialInfo().itemRenderType();
+                    QUADS_BY_TYPE.computeIfAbsent(type, e -> new ArrayList<>())
+                            .add(quad);
+                }
+            }
+        }
+
+        var quadInstance = new QuadInstance();
+        quadInstance.setLightCoords(packedLight);
+        quadInstance.setOverlayCoords(packedOverlay);
+        QUADS_BY_TYPE.forEach((type, quads) -> {
+            collector.submitCustomGeometry(poseStack, type, (pose, consumer) -> {
                 int lastTint = -1;
                 int lastTintIndex = -1;
-                for (var side : Sides.SIDES_AND_NULL) {
-                    for (BakedQuad quad : modelPart.getQuads(side)) {
-                        float r = 1.0F;
-                        float g = 1.0F;
-                        float b = 1.0F;
-                        if (quad.isTinted()) {
-                            if (lastTintIndex != quad.tintIndex()) {
-                                lastTint = blockColors.getColor(ourState, null, null, quad.tintIndex());
-                                lastTintIndex = quad.tintIndex();
+                for (var quad : quads) {
+                    quadInstance.setColor(0xFFFFFFFF);
+                    var matInfo = quad.materialInfo();
+                    if (matInfo.isTinted()) {
+                        if (lastTintIndex != matInfo.tintIndex()) {
+                            var tintSrc = blockColors.getTintSource(ourState, matInfo.tintIndex());
+                            if (tintSrc != null) {
+                                lastTint = tintSrc.color(ourState);
                             }
-                            r = ARGB.redFloat(lastTint);
-                            g = ARGB.greenFloat(lastTint);
-                            b = ARGB.blueFloat(lastTint);
+                            lastTintIndex = matInfo.tintIndex();
                         }
-                        consumer.putBulkData(pose, quad, r, g, b, 1.0F, packedLight, packedOverlay);
+                        quadInstance.multiplyColor(lastTint);
                     }
+                    consumer.putBakedQuad(pose, quad, quadInstance);
                 }
             });
-        }
+        });
 
         // TODO
 //        clientMaterial.submitDynamic(part, displayContext, poseStack, collector, packedLight, packedOverlay, hasFoil, outlineColor);
         poseStack.popPose();
     }
 
-    public record Unbaked() implements SpecialModelRenderer.Unbaked {
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<MicroMaterialComponent> {
 
         public static final Identifier TYPE = Identifier.fromNamespaceAndPath(MOD_ID, "microblock");
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(Unbaked::new);
 
         @Override
-        public SpecialModelRenderer<?> bake(BakingContext context) {
+        public SpecialModelRenderer<MicroMaterialComponent> bake(BakingContext context) {
             return new MicroblockItemRenderer();
         }
 
         @Override
-        public MapCodec<? extends SpecialModelRenderer.Unbaked> type() {
+        public MapCodec<? extends SpecialModelRenderer.Unbaked<MicroMaterialComponent>> type() {
             return CODEC;
         }
     }
