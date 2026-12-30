@@ -256,22 +256,22 @@ public class CBMicroblockModContent {
             registerMaterial(r, new BlockMicroMaterial(Blocks.SANDSTONE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_SANDSTONE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_SANDSTONE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_WOOL));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_WOOL));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.white()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.orange()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.magenta()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.lightBlue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.yellow()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.lime()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.pink()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.gray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.lightGray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.cyan()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.purple()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.blue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.brown()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.green()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.red()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.WOOL.black()));
             registerMaterial(r, new BlockMicroMaterial(Blocks.GOLD_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.IRON_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.BRICKS));
@@ -298,22 +298,22 @@ public class CBMicroblockModContent {
             registerMaterial(r, new BlockMicroMaterial(Blocks.GLOWSTONE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CARVED_PUMPKIN));
             registerMaterial(r, new BlockMicroMaterial(Blocks.JACK_O_LANTERN));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_STAINED_GLASS));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_STAINED_GLASS));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.white()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.orange()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.magenta()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.lightBlue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.yellow()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.lime()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.pink()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.gray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.lightGray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.cyan()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.purple()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.blue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.brown()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.green()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.red()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.STAINED_GLASS.black()));
             registerMaterial(r, new BlockMicroMaterial(Blocks.STONE_BRICKS));
             registerMaterial(r, new BlockMicroMaterial(Blocks.MOSSY_STONE_BRICKS));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CRACKED_STONE_BRICKS));
@@ -336,22 +336,22 @@ public class CBMicroblockModContent {
             registerMaterial(r, new BlockMicroMaterial(Blocks.QUARTZ_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_QUARTZ_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.QUARTZ_PILLAR));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_TERRACOTTA));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.white()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.orange()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.magenta()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.lightBlue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.yellow()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.lime()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.pink()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.gray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.lightGray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.cyan()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.purple()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.blue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.brown()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.green()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.red()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.DYED_TERRACOTTA.black()));
             registerMaterial(r, new BlockMicroMaterial(Blocks.SLIME_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.PRISMARINE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.PRISMARINE_BRICKS));
@@ -376,54 +376,54 @@ public class CBMicroblockModContent {
             registerMaterial(r, new BlockMicroMaterial(Blocks.NETHER_WART_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.RED_NETHER_BRICKS));
             registerMaterial(r, new BlockMicroMaterial(Blocks.BONE_BLOCK));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_GLAZED_TERRACOTTA));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_CONCRETE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WHITE_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.ORANGE_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.MAGENTA_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_BLUE_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.YELLOW_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIME_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PINK_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GRAY_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.LIGHT_GRAY_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CYAN_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.PURPLE_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLUE_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BROWN_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.GREEN_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.RED_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.BLACK_CONCRETE_POWDER)); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.white()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.orange()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.magenta()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.lightBlue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.yellow()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.lime()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.pink()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.gray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.lightGray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.cyan()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.purple()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.blue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.brown()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.green()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.red()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.GLAZED_TERRACOTTA.black()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.white()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.orange()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.magenta()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.lightBlue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.yellow()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.lime()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.pink()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.gray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.lightGray()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.cyan()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.purple()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.blue()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.brown()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.green()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.red()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE.black()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.white())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.orange())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.magenta())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.lightBlue())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.yellow())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.lime())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.pink())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.gray())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.lightGray())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.cyan())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.purple())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.blue())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.brown())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.green())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.red())); //TODO Gravity -> Concrete?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CONCRETE_POWDER.black())); //TODO Gravity -> Concrete?
             registerMaterial(r, new BlockMicroMaterial(Blocks.DRIED_KELP_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.DEAD_TUBE_CORAL_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.DEAD_BRAIN_CORAL_BLOCK));
@@ -470,44 +470,52 @@ public class CBMicroblockModContent {
             registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_TUFF));
             registerMaterial(r, new BlockMicroMaterial(Blocks.TUFF_BRICKS));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_TUFF_BRICKS));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.SULFUR));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.POLISHED_SULFUR));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.SULFUR_BRICKS));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_SULFUR));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CINNABAR));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.POLISHED_CINNABAR));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CINNABAR_BRICKS));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_CINNABAR));
             registerMaterial(r, new BlockMicroMaterial(Blocks.CALCITE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.TINTED_GLASS));
             registerMaterial(r, new BlockMicroMaterial(Blocks.SCULK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.SCULK_CATALYST));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.OXIDIZED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WEATHERED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.EXPOSED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK)); //TODO Oxidization (normal -> exposed -> weathered -> oxidized)
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.weathering().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.weathering().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.weathering().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.weathering().oxidized()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.waxed().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.waxed().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.waxed().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BLOCK.waxed().oxidized()));
             registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_ORE));
             registerMaterial(r, new BlockMicroMaterial(Blocks.DEEPSLATE_COPPER_ORE));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.OXIDIZED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WEATHERED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.EXPOSED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER)); //TODO Oxidization (normal -> exposed -> weathered -> oxidized)
-            registerMaterial(r, new BlockMicroMaterial(Blocks.OXIDIZED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WEATHERED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.EXPOSED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER)); //TODO Oxidization (normal -> exposed -> weathered -> oxidized)
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_COPPER_BLOCK));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_WEATHERED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_EXPOSED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_OXIDIZED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_OXIDIZED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_WEATHERED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_EXPOSED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_CUT_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_OXIDIZED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_WEATHERED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_EXPOSED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_CHISELED_COPPER));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true))); //TODO Do these even make sense?
-            registerMaterial(r, new BlockMicroMaterial(Blocks.EXPOSED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WEATHERED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.OXIDIZED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_EXPOSED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_WEATHERED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
-            registerMaterial(r, new BlockMicroMaterial(Blocks.WAXED_OXIDIZED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.weathering().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.weathering().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.weathering().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.weathering().oxidized()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.waxed().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.waxed().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.waxed().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CUT_COPPER.waxed().oxidized()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.weathering().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.weathering().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.weathering().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.weathering().oxidized()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.waxed().unaffected()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.waxed().exposed()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.waxed().weathered()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.CHISELED_COPPER.waxed().oxidized()));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.weathering().unaffected().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));  //TODO Do these even make sense?
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.weathering().exposed().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.weathering().weathered().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.weathering().oxidized().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.waxed().unaffected().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.waxed().exposed().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.waxed().weathered().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
+            registerMaterial(r, new BlockMicroMaterial(Blocks.COPPER_BULB.waxed().oxidized().defaultBlockState().setValue(CopperBulbBlock.LIT, true)));
             registerMaterial(r, new BlockMicroMaterial(Blocks.DRIPSTONE_BLOCK));
             registerMaterial(r, new BlockMicroMaterial(Blocks.ROOTED_DIRT));
             registerMaterial(r, new BlockMicroMaterial(Blocks.MUD));

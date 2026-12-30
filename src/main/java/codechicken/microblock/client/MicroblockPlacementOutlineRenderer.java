@@ -11,17 +11,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.neoforged.neoforge.client.CustomBlockOutlineRenderer;
 import org.jspecify.annotations.Nullable;
@@ -46,30 +44,27 @@ public class MicroblockPlacementOutlineRenderer implements CustomBlockOutlineRen
     }
 
     @Override
-    public boolean render(BlockOutlineRenderState renderState, MultiBufferSource.BufferSource buffers, PoseStack poseStack, boolean translucentPass, LevelRenderState levelRenderState) {
-        if (renderState.isTranslucent() != translucentPass) return true;
-
+    public boolean render(BlockOutlineRenderState renderState, SubmitNodeCollector collector, PoseStack poseStack, LevelRenderState levelRenderState) {
         var camera = levelRenderState.cameraRenderState.pos;
         poseStack.pushPose();
         poseStack.translate(-camera.x, -camera.y, -camera.z);
-        renderPlacementGrid(poseStack.last(), buffers);
-        renderPlacementPreview(poseStack, buffers);
+        submitPlacementGrid(poseStack.last(), collector);
+        submitPlacementPreview(poseStack, collector);
         poseStack.popPose();
 
         return true;
     }
 
-    private void renderPlacementGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers) {
+    private void submitPlacementGrid(PoseStack.Pose pose, SubmitNodeCollector collector) {
         Matrix4 mat = new Matrix4(pose);
         transformFace(hit, side, mat);
-        VertexConsumer cons = new TransformingVertexConsumer(buffers.getBuffer(RenderTypes.lines()), mat);
-        // TODO high contrast?
-        var lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
-        for (Line3 line : lines) {
-            bufferLinePair(cons, line.pt1, line.pt2, 0F, 0F, 0F, 0.4f, lineWidth);
-        }
-        // Explicit end batch so transparency with the placement preview works.
-        buffers.endBatch(RenderTypes.lines());
+        collector.cc$submitCustomGeometry(mat, RenderTypes.lines(), (m, r, cons) -> {
+            cons = new TransformingVertexConsumer(cons, m);
+            var lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
+            for (Line3 line : lines) {
+                bufferLinePair(cons, line.pt1, line.pt2, 0F, 0F, 0F, 0.4f, lineWidth);
+            }
+        });
     }
 
     private void bufferLinePair(VertexConsumer builder, Vector3 v1, Vector3 v2, float r, float g, float b, float a, float lineWidth) {
@@ -88,20 +83,18 @@ public class MicroblockPlacementOutlineRenderer implements CustomBlockOutlineRen
         mat.translate(0, rHit.y - 0.002, 0);
     }
 
-    private void renderPlacementPreview(PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
+    private void submitPlacementPreview(PoseStack poseStack, SubmitNodeCollector collector) {
         if (preview == null) return;
 
         poseStack.pushPose();
         poseStack.translate(preview.pos.getX(), preview.pos.getY(), preview.pos.getZ());
-
-        var renderType = Sheets.translucentBlockItemSheet();
-        renderPreviewParts(poseStack.last(), buffers.getBuffer(renderType), preview.parts);
-        buffers.endBatch(renderType);
-
+        collector.order(1).submitCustomGeometry(poseStack, Sheets.translucentBlockItemSheet(), (pose, cons) -> {
+            bufferPreviewParts(pose, cons, preview.parts);
+        });
         poseStack.popPose();
     }
 
-    private static void renderPreviewParts(PoseStack.Pose pose, VertexConsumer consumer, List<BlockStateModelPart> parts) {
+    private static void bufferPreviewParts(PoseStack.Pose pose, VertexConsumer consumer, List<BlockStateModelPart> parts) {
         QuadInstance quadInstance = new QuadInstance();
         var blockColors = Minecraft.getInstance().getBlockColors();
         var ourState = CBMultipartModContent.MULTIPART_BLOCK.get().defaultBlockState();
